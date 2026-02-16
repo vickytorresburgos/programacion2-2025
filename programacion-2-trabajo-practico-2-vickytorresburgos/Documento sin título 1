@@ -1,0 +1,140 @@
+¡Claro! Te ayudo a estructurar un README completo siguiendo esas indicaciones. Este es un ejemplo general que puedes adaptar a tu sistema:
+
+---
+
+# Sistema de Gestión de Biblioteca Digital
+
+Este proyecto es un **Sistema de Gestión de Biblioteca Digital**, desarrollado como parte de un trabajo práctico, el cual permite gestionar usuarios, recursos (libros, revistas, audiolibros), préstamos, reservas y generar reportes del sistema.
+
+## Cómo Funciona el Sistema
+
+### Descripción General de la Arquitectura
+
+El sistema está basado en una arquitectura **MVC (Modelo-Vista-Controlador)**, donde:
+
+- **Modelo**: Incluye las clases que representan los datos del sistema, como `Usuario`, `RecursoDigital`, `Prestamo`, entre otras.
+- **Vista**: La interfaz de usuario es completamente interactiva a través de la terminal.
+- **Controlador**: Gestiona la lógica de negocio y maneja las interacciones entre los modelos y la vista. Cada funcionalidad del sistema está organizada en menús, como gestión de usuarios, recursos, préstamos, etc.
+
+### Componentes Principales
+
+- **Gestores**: Son clases que manejan la lógica de negocio, como `GestorUsuarios`, `GestorRecursos`, `GestorPrestamos`, `GestorReportes`, etc. Cada uno de estos gestores realiza operaciones específicas en su área (gestionar usuarios, recursos, generar reportes, etc.).
+  
+- **Modelo de Datos**: Las clases `Usuario`, `RecursoDigital`, `Prestamo`, `Reserva`, entre otras, representan la información que se maneja en el sistema.
+
+- **Notificaciones**: El sistema envía notificaciones por **email** y **SMS** a los usuarios sobre cambios en sus reservas o préstamos. Esto es gestionado a través de servicios como `NotificacionesServiceEmail` y `NotificacionesServiceSMS`.
+
+- **Reportes**: El sistema permite generar reportes de los **recursos más prestados**, **usuarios más activos**, y **estadísticas por categoría**, todo ello de forma concurrente usando `ExecutorService` para tareas en segundo plano.
+
+### Flujo de Trabajo del Sistema
+
+1. **Inicio**: El sistema comienza con un menú principal donde el usuario puede elegir gestionar usuarios, recursos, préstamos, reservas, generar reportes, o salir de la aplicación.
+2. **Gestión de Usuarios**: Permite agregar, eliminar, buscar y listar usuarios registrados en el sistema.
+3. **Gestión de Recursos**: Aquí se pueden agregar y eliminar recursos como libros, revistas, y audiolibros.
+4. **Gestión de Préstamos y Reservas**: Los usuarios pueden realizar préstamos de recursos disponibles y hacer reservas si el recurso no está disponible en el momento.
+5. **Generación de Reportes**: Los reportes se generan en segundo plano y muestran estadísticas sobre los recursos más prestados, los usuarios más activos, y la distribución de préstamos por categorías.
+
+---
+
+## Cómo Ponerlo en Funcionamiento
+
+### Requisitos Previos
+
+- **Java 8 o superior**: El sistema está desarrollado en Java, por lo que necesitas tener instalada la versión 8 o superior del JDK.
+- **IDE recomendado**: Puedes usar cualquier IDE para Java como IntelliJ IDEA, Eclipse o NetBeans.
+
+### Instrucciones de Instalación
+
+1. **Clonar el Repositorio**
+
+   ```bash
+   git clone https://github.com/usuario/repositorio.git
+   cd repositorio
+   ```
+
+2. **Compilación**
+
+   Compila el proyecto con:
+
+   ```bash
+   mvn compile
+   ```
+
+### Ejecución del Sistema
+
+Para ejecutar la aplicación, sigue los siguientes pasos:
+
+1. **Iniciar el Servidor**
+
+   Si el sistema es una aplicación de consola, puedes ejecutar el siguiente comando:
+
+   ```bash
+   mvn exec:java
+   ```
+
+   O ejecutando la clase principal con tu IDE.
+
+2. **Menú Principal**
+
+   Una vez que la aplicación se ejecute, verás el menú principal en la consola. Aquí podrás interactuar con las diferentes funcionalidades del sistema, como la gestión de usuarios, recursos, préstamos, reservas, reportes, etc.
+
+---
+
+## Cómo Probar Cada Aspecto Desarrollado
+
+### Ejemplos de Uso
+
+#### Gestión de Usuarios
+
+1. **Agregar un Usuario**: 
+   - Selecciona la opción **1** en el menú de usuarios.
+   - Ingresa el nombre, email y teléfono del usuario, y elige el medio de notificación (Email/SMS).
+   
+2. **Buscar un Usuario**:
+   - Selecciona la opción **3** en el menú de usuarios.
+   - Ingresa el ID del usuario para obtener la información del usuario (nombre, email, teléfono).
+
+#### Gestión de Recursos
+
+1. **Agregar un Recurso**:
+   - Selecciona la opción de agregar recurso en el menú correspondiente.
+   - El sistema te pedirá ingresar detalles como el título y tipo de recurso (libro, revista, audiolibro).
+
+2. **Listar Recursos**:
+   - Selecciona la opción correspondiente para listar todos los recursos disponibles en el sistema.
+
+#### Reportes
+
+1. **Reporte de Recursos Más Prestados**:
+   - Selecciona la opción de reporte y el sistema mostrará los 5 recursos más prestados.
+
+2. **Reporte de Usuarios Más Activos**:
+   - Selecciona la opción de reporte de usuarios más activos.
+
+### Casos de Prueba
+
+1. **Prueba de Gestión de Usuarios**:
+   - Crear un usuario, buscarlo, eliminarlo, y luego intentar buscarlo de nuevo para asegurar que fue eliminado correctamente.
+
+2. **Prueba de Gestión de Recursos**:
+   - Agregar un recurso, luego realizar un préstamo y verificar que el recurso esté marcado como prestado.
+
+3. **Prueba de Reportes**:
+   - Generar un reporte de los recursos más prestados y verificar que los resultados sean correctos.
+
+#### Flujo de Trabajo Completo
+
+1. **Agregar un Usuario**: Agregar un usuario con su información.
+2. **Agregar un Recurso**: Agregar un libro como recurso.
+3. **Realizar un Préstamo**: Hacer un préstamo de ese libro a un usuario.
+4. **Generar Reportes**: Generar un reporte de los recursos más prestados.
+
+---
+
+## Conclusión
+
+Este sistema ofrece una solución integral para la gestión de una biblioteca digital, cubriendo desde la administración de usuarios y recursos hasta la generación de reportes detallados y la gestión de notificaciones. Gracias a su arquitectura modular, es fácil de extender y mantener. 
+
+---
+
+Este README te proporciona una base que puedes adaptar según los detalles específicos de tu implementación. Si necesitas más ejemplos o ayuda en alguna sección, ¡avísame!
